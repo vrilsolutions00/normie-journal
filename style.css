@@ -1,0 +1,19 @@
+
+:root{--ink:#1F1F1F;--grey:#4A4A4A;--violet:#5B2D9E;--teal:#0B9AAB;--coral:#FF6F61;--desk:#ECE7F3}
+*{box-sizing:border-box}body{margin:0;background:var(--desk);color:var(--ink);font-family:Montserrat,sans-serif;font-weight:300}
+header.top{padding:18px 24px 6px;text-align:center}header.top h1{font-weight:700;letter-spacing:.12em;margin:.2em 0;font-size:22px;color:var(--violet)}
+header.top p{margin:.2em 0;font-family:Lora,serif;font-style:italic;color:var(--grey)}
+nav.pn{display:flex;justify-content:center;gap:18px;padding:8px;font-size:14px}nav.pn a{color:var(--violet);text-decoration:none;font-weight:500}
+.spread{display:flex;justify-content:center;gap:0;margin:18px auto 36px;padding:0 12px}
+.sheet{width:min(46vw,612px);aspect-ratio:8.5/11;background:#fff;box-shadow:0 2px 14px rgba(40,20,70,.18);position:relative}
+.sheet img{width:100%;height:100%;display:block}.sheet.blank{background:transparent;box-shadow:none}
+.spread .sheet.l{box-shadow:-2px 2px 14px rgba(40,20,70,.18)}.spread .sheet.r{box-shadow:2px 2px 14px rgba(40,20,70,.18)}
+.cap{text-align:center;font-size:12px;color:var(--grey);margin-top:-26px;margin-bottom:24px;letter-spacing:.08em;text-transform:uppercase}
+main.idx{max-width:860px;margin:0 auto;padding:8px 20px 40px}main.idx h2{font-size:14px;letter-spacing:.14em;text-transform:uppercase;color:var(--teal);margin:28px 0 8px;border-bottom:1px solid #C9B6E0;padding-bottom:4px}
+main.idx ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:6px 18px}
+main.idx li a{color:var(--ink);text-decoration:none;font-size:14px}main.idx li a:hover{color:var(--violet)}main.idx li span{color:var(--grey);font-size:12px}
+.btn{display:inline-block;margin:6px;padding:8px 14px;border-radius:18px;background:var(--violet);color:#fff;text-decoration:none;font-weight:500;font-size:14px}
+@media (max-width:700px){.spread{flex-direction:column;align-items:center;gap:14px}.sheet{width:94vw}.sheet.blank{display:none}}
+@page{size:8.5in 11in;margin:0}
+@media print{body{background:#fff}header.top,nav.pn,.cap,.noprint{display:none!important}.spread{display:block;margin:0;padding:0}
+ .sheet{width:8.5in;height:11in;box-shadow:none!important;page-break-after:always;break-after:page}.sheet.blank{display:none}}
