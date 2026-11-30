@@ -1,0 +1,619 @@
+{
+  "journal": "Normies Awakening \u00b7 December 2026",
+  "live_root": "https://vrilsolutions00.github.io/normie-journal/",
+  "default_page_id": "78",
+  "pages": [
+    {
+      "page_id": "1",
+      "page_ids": [
+        "1"
+      ],
+      "href": "s/cover.html",
+      "title": "Cover",
+      "span": "p1",
+      "fields": []
+    },
+    {
+      "page_id": "2",
+      "page_ids": [
+        "2",
+        "3"
+      ],
+      "href": "s/p02-03.html",
+      "title": "December at a Glance + December Prayer List",
+      "span": "p2\u20133",
+      "fields": []
+    },
+    {
+      "page_id": "4",
+      "page_ids": [
+        "4",
+        "5"
+      ],
+      "href": "s/p04-05.html",
+      "title": "Daily Tue Dec 1",
+      "span": "p4\u20135",
+      "fields": []
+    },
+    {
+      "page_id": "6",
+      "page_ids": [
+        "6",
+        "7"
+      ],
+      "href": "s/p06-07.html",
+      "title": "Midweek Check-in",
+      "span": "p6\u20137",
+      "fields": []
+    },
+    {
+      "page_id": "8",
+      "page_ids": [
+        "8",
+        "9"
+      ],
+      "href": "s/p08-09.html",
+      "title": "Daily Wed Dec 2",
+      "span": "p8\u20139",
+      "fields": []
+    },
+    {
+      "page_id": "10",
+      "page_ids": [
+        "10",
+        "11"
+      ],
+      "href": "s/p10-11.html",
+      "title": "Daily Thu Dec 3",
+      "span": "p10\u201311",
+      "fields": []
+    },
+    {
+      "page_id": "12",
+      "page_ids": [
+        "12",
+        "13"
+      ],
+      "href": "s/p12-13.html",
+      "title": "Daily Fri Dec 4",
+      "span": "p12\u201313",
+      "fields": []
+    },
+    {
+      "page_id": "14",
+      "page_ids": [
+        "14",
+        "15"
+      ],
+      "href": "s/p14-15.html",
+      "title": "End of Week",
+      "span": "p14\u201315",
+      "fields": []
+    },
+    {
+      "page_id": "16",
+      "page_ids": [
+        "16",
+        "17"
+      ],
+      "href": "s/p16-17.html",
+      "title": "A Day to Celebrate",
+      "span": "p16\u201317",
+      "fields": [
+        {
+          "field_label": "What this day means",
+          "before_text": "A day set apart to celebrate the life God gave me, and the woman I am becoming.",
+          "sheet": "l"
+        }
+      ]
+    },
+    {
+      "page_id": "18",
+      "page_ids": [
+        "18",
+        "19"
+      ],
+      "href": "s/p18-19.html",
+      "title": "Daily Sat Dec 5",
+      "span": "p18\u201319",
+      "fields": []
+    },
+    {
+      "page_id": "20",
+      "page_ids": [
+        "20",
+        "21"
+      ],
+      "href": "s/p20-21.html",
+      "title": "Start of Week",
+      "span": "p20\u201321",
+      "fields": []
+    },
+    {
+      "page_id": "22",
+      "page_ids": [
+        "22",
+        "23"
+      ],
+      "href": "s/p22-23.html",
+      "title": "Daily Sun Dec 6",
+      "span": "p22\u201323",
+      "fields": []
+    },
+    {
+      "page_id": "24",
+      "page_ids": [
+        "24",
+        "25"
+      ],
+      "href": "s/p24-25.html",
+      "title": "Daily Mon Dec 7",
+      "span": "p24\u201325",
+      "fields": []
+    },
+    {
+      "page_id": "26",
+      "page_ids": [
+        "26",
+        "27"
+      ],
+      "href": "s/p26-27.html",
+      "title": "Daily Tue Dec 8",
+      "span": "p26\u201327",
+      "fields": []
+    },
+    {
+      "page_id": "28",
+      "page_ids": [
+        "28",
+        "29"
+      ],
+      "href": "s/p28-29.html",
+      "title": "Midweek Check-in",
+      "span": "p28\u201329",
+      "fields": []
+    },
+    {
+      "page_id": "30",
+      "page_ids": [
+        "30",
+        "31"
+      ],
+      "href": "s/p30-31.html",
+      "title": "Daily Wed Dec 9",
+      "span": "p30\u201331",
+      "fields": []
+    },
+    {
+      "page_id": "32",
+      "page_ids": [
+        "32",
+        "33"
+      ],
+      "href": "s/p32-33.html",
+      "title": "Daily Thu Dec 10",
+      "span": "p32\u201333",
+      "fields": []
+    },
+    {
+      "page_id": "34",
+      "page_ids": [
+        "34",
+        "35"
+      ],
+      "href": "s/p34-35.html",
+      "title": "Daily Fri Dec 11",
+      "span": "p34\u201335",
+      "fields": []
+    },
+    {
+      "page_id": "36",
+      "page_ids": [
+        "36",
+        "37"
+      ],
+      "href": "s/p36-37.html",
+      "title": "End of Week",
+      "span": "p36\u201337",
+      "fields": []
+    },
+    {
+      "page_id": "38",
+      "page_ids": [
+        "38",
+        "39"
+      ],
+      "href": "s/p38-39.html",
+      "title": "Daily Sat Dec 12",
+      "span": "p38\u201339",
+      "fields": []
+    },
+    {
+      "page_id": "40",
+      "page_ids": [
+        "40",
+        "41"
+      ],
+      "href": "s/p40-41.html",
+      "title": "Start of Week",
+      "span": "p40\u201341",
+      "fields": []
+    },
+    {
+      "page_id": "42",
+      "page_ids": [
+        "42",
+        "43"
+      ],
+      "href": "s/p42-43.html",
+      "title": "Daily Sun Dec 13",
+      "span": "p42\u201343",
+      "fields": []
+    },
+    {
+      "page_id": "44",
+      "page_ids": [
+        "44",
+        "45"
+      ],
+      "href": "s/p44-45.html",
+      "title": "Daily Mon Dec 14",
+      "span": "p44\u201345",
+      "fields": []
+    },
+    {
+      "page_id": "46",
+      "page_ids": [
+        "46",
+        "47"
+      ],
+      "href": "s/p46-47.html",
+      "title": "Daily Tue Dec 15",
+      "span": "p46\u201347",
+      "fields": []
+    },
+    {
+      "page_id": "48",
+      "page_ids": [
+        "48",
+        "49"
+      ],
+      "href": "s/p48-49.html",
+      "title": "Midweek Check-in",
+      "span": "p48\u201349",
+      "fields": []
+    },
+    {
+      "page_id": "50",
+      "page_ids": [
+        "50",
+        "51"
+      ],
+      "href": "s/p50-51.html",
+      "title": "Daily Wed Dec 16",
+      "span": "p50\u201351",
+      "fields": []
+    },
+    {
+      "page_id": "52",
+      "page_ids": [
+        "52",
+        "53"
+      ],
+      "href": "s/p52-53.html",
+      "title": "Daily Thu Dec 17",
+      "span": "p52\u201353",
+      "fields": []
+    },
+    {
+      "page_id": "54",
+      "page_ids": [
+        "54",
+        "55"
+      ],
+      "href": "s/p54-55.html",
+      "title": "Daily Fri Dec 18",
+      "span": "p54\u201355",
+      "fields": []
+    },
+    {
+      "page_id": "56",
+      "page_ids": [
+        "56",
+        "57"
+      ],
+      "href": "s/p56-57.html",
+      "title": "End of Week",
+      "span": "p56\u201357",
+      "fields": []
+    },
+    {
+      "page_id": "58",
+      "page_ids": [
+        "58",
+        "59"
+      ],
+      "href": "s/p58-59.html",
+      "title": "Daily Sat Dec 19",
+      "span": "p58\u201359",
+      "fields": []
+    },
+    {
+      "page_id": "60",
+      "page_ids": [
+        "60",
+        "61"
+      ],
+      "href": "s/p60-61.html",
+      "title": "Start of Week",
+      "span": "p60\u201361",
+      "fields": []
+    },
+    {
+      "page_id": "62",
+      "page_ids": [
+        "62",
+        "63"
+      ],
+      "href": "s/p62-63.html",
+      "title": "Daily Sun Dec 20",
+      "span": "p62\u201363",
+      "fields": []
+    },
+    {
+      "page_id": "64",
+      "page_ids": [
+        "64",
+        "65"
+      ],
+      "href": "s/p64-65.html",
+      "title": "Winter Solstice",
+      "span": "p64\u201365",
+      "fields": [
+        {
+          "field_label": "What this day means",
+          "before_text": "The shortest day of the year north of the equator.",
+          "sheet": "l"
+        }
+      ]
+    },
+    {
+      "page_id": "66",
+      "page_ids": [
+        "66",
+        "67"
+      ],
+      "href": "s/p66-67.html",
+      "title": "Daily Mon Dec 21",
+      "span": "p66\u201367",
+      "fields": []
+    },
+    {
+      "page_id": "68",
+      "page_ids": [
+        "68",
+        "69"
+      ],
+      "href": "s/p68-69.html",
+      "title": "Daily Tue Dec 22",
+      "span": "p68\u201369",
+      "fields": []
+    },
+    {
+      "page_id": "70",
+      "page_ids": [
+        "70",
+        "71"
+      ],
+      "href": "s/p70-71.html",
+      "title": "Midweek Check-in",
+      "span": "p70\u201371",
+      "fields": []
+    },
+    {
+      "page_id": "72",
+      "page_ids": [
+        "72",
+        "73"
+      ],
+      "href": "s/p72-73.html",
+      "title": "Daily Wed Dec 23",
+      "span": "p72\u201373",
+      "fields": []
+    },
+    {
+      "page_id": "74",
+      "page_ids": [
+        "74",
+        "75"
+      ],
+      "href": "s/p74-75.html",
+      "title": "Christmas Eve",
+      "span": "p74\u201375",
+      "fields": [
+        {
+          "field_label": "What this day means",
+          "before_text": "The night of waiting and wonder. Before the gifts and the noise, make a little room to be still.",
+          "sheet": "l"
+        }
+      ]
+    },
+    {
+      "page_id": "76",
+      "page_ids": [
+        "76",
+        "77"
+      ],
+      "href": "s/p76-77.html",
+      "title": "Daily Thu Dec 24",
+      "span": "p76\u201377",
+      "fields": []
+    },
+    {
+      "page_id": "78",
+      "page_ids": [
+        "78",
+        "79"
+      ],
+      "href": "s/p78-79.html",
+      "title": "Christmas Day",
+      "span": "p78\u201379",
+      "fields": [
+        {
+          "field_label": "What this day means",
+          "before_text": "A day to celebrate the birth of Jesus. Let the joy be simple and the gratitude out loud.",
+          "sheet": "l",
+          "region": {
+            "sheet": "l",
+            "left": 5.8,
+            "top": 12.85,
+            "width": 84.79,
+            "height": 5.94
+          }
+        }
+      ]
+    },
+    {
+      "page_id": "80",
+      "page_ids": [
+        "80",
+        "81"
+      ],
+      "href": "s/p80-81.html",
+      "title": "Daily Fri Dec 25",
+      "span": "p80\u201381",
+      "fields": []
+    },
+    {
+      "page_id": "82",
+      "page_ids": [
+        "82",
+        "83"
+      ],
+      "href": "s/p82-83.html",
+      "title": "End of Week",
+      "span": "p82\u201383",
+      "fields": []
+    },
+    {
+      "page_id": "84",
+      "page_ids": [
+        "84",
+        "85"
+      ],
+      "href": "s/p84-85.html",
+      "title": "Daily Sat Dec 26",
+      "span": "p84\u201385",
+      "fields": []
+    },
+    {
+      "page_id": "86",
+      "page_ids": [
+        "86",
+        "87"
+      ],
+      "href": "s/p86-87.html",
+      "title": "Start of Week",
+      "span": "p86\u201387",
+      "fields": []
+    },
+    {
+      "page_id": "88",
+      "page_ids": [
+        "88",
+        "89"
+      ],
+      "href": "s/p88-89.html",
+      "title": "Daily Sun Dec 27",
+      "span": "p88\u201389",
+      "fields": []
+    },
+    {
+      "page_id": "90",
+      "page_ids": [
+        "90",
+        "91"
+      ],
+      "href": "s/p90-91.html",
+      "title": "Daily Mon Dec 28",
+      "span": "p90\u201391",
+      "fields": []
+    },
+    {
+      "page_id": "92",
+      "page_ids": [
+        "92",
+        "93"
+      ],
+      "href": "s/p92-93.html",
+      "title": "Daily Tue Dec 29",
+      "span": "p92\u201393",
+      "fields": []
+    },
+    {
+      "page_id": "94",
+      "page_ids": [
+        "94",
+        "95"
+      ],
+      "href": "s/p94-95.html",
+      "title": "Midweek Check-in",
+      "span": "p94\u201395",
+      "fields": []
+    },
+    {
+      "page_id": "96",
+      "page_ids": [
+        "96",
+        "97"
+      ],
+      "href": "s/p96-97.html",
+      "title": "Daily Wed Dec 30",
+      "span": "p96\u201397",
+      "fields": []
+    },
+    {
+      "page_id": "98",
+      "page_ids": [
+        "98",
+        "99"
+      ],
+      "href": "s/p98-99.html",
+      "title": "Daily Thu Dec 31",
+      "span": "p98\u201399",
+      "fields": []
+    },
+    {
+      "page_id": "100",
+      "page_ids": [
+        "100",
+        "101"
+      ],
+      "href": "s/p100-101.html",
+      "title": "December Tracker + Month Close",
+      "span": "p100\u2013101",
+      "fields": []
+    },
+    {
+      "page_id": "102",
+      "page_ids": [
+        "102",
+        "103"
+      ],
+      "href": "s/p102-103.html",
+      "title": "Frequency Check + Notes",
+      "span": "p102\u2013103",
+      "fields": []
+    },
+    {
+      "page_id": "104",
+      "page_ids": [
+        "104"
+      ],
+      "href": "s/p104.html",
+      "title": "Notes",
+      "span": "p104",
+      "fields": []
+    }
+  ]
+}

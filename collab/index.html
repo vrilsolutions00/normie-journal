@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex,nofollow" />
+  <title>Collaborate · Normies Awakening Journal</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- LOGIN -->
+  <div id="login-view" class="login-body">
+    <div class="mock-badge">Private · invited only</div>
+    <main class="login-wrap">
+      <img class="login-eye" src="assets/eye.png" alt="Normies Awakening third-eye mark" />
+      <div class="wordmark" aria-label="Normies Awakening">
+        <span class="n">Normies</span> <span class="a">Awakening</span>
+      </div>
+      <p class="login-kicker">December 2026 journal</p>
+      <h1 class="login-title">Collaborator sign-in</h1>
+      <form class="login-card" id="login-form">
+        <div class="field">
+          <label for="email">Email</label>
+          <input id="email" name="email" type="email" autocomplete="username" required placeholder="you@email.com" />
+        </div>
+        <button class="btn-primary" type="submit" id="login-btn">Send magic link</button>
+        <p class="login-note">This private page is for Teri and her sister. A sign-in link will be emailed to you. The public journal stays as it is until Teri approves a change.</p>
+        <p class="login-status" id="login-status" role="status"></p>
+      </form>
+      <p class="login-mantra">Speak it. Write it. Receive it.</p>
+    </main>
+  </div>
+
+  <!-- APP -->
+  <div id="app-view" class="app hidden">
+    <header class="app-header">
+      <div class="brand">
+        <img src="assets/eye.png" alt="" />
+        <div class="brand-text">
+          <div class="wordmark" aria-label="Normies Awakening">
+            <span class="n">Normies</span> <span class="a">Awakening</span>
+          </div>
+          <div class="brand-sub">December 2026 journal</div>
+        </div>
+      </div>
+      <div class="header-right">
+        <form id="invite-form" class="invite-row hidden">
+          <input id="invite-email" type="email" required placeholder="Sister’s email" aria-label="Sister’s email" />
+          <button class="btn-invite" type="submit">Invite sister</button>
+        </form>
+        <span id="invite-msg" class="invite-msg" role="status"></span>
+        <span class="pill pill-pending hidden" id="pending-pill"><span class="dot"></span> <span id="pending-count">0</span> pending</span>
+        <div class="who">
+          <div class="avatar" id="avatar">•</div>
+          <div class="who-meta">
+            <span class="who-name" id="who-name">Signed in</span>
+            <span class="who-role" id="who-role"></span>
+          </div>
+        </div>
+        <button class="signout" type="button" id="signout">Sign out</button>
+      </div>
+    </header>
+
+    <main class="app-main">
+      <section class="preview-pane" aria-label="Live journal preview">
+        <div class="preview-bar">
+          <div class="preview-label">Live journal preview</div>
+          <div class="preview-nav">
+            <button class="nav-btn" type="button" id="prev-page" aria-label="Previous page">‹</button>
+            <label class="sr-only" for="page-select">Page</label>
+            <select id="page-select" style="max-width:220px;height:32px;border:1px solid #E4D6CE;border-radius:8px;background:#fff;font:550 12px Montserrat,sans-serif;color:#1F1F1F;"></select>
+            <button class="nav-btn" type="button" id="next-page" aria-label="Next page">›</button>
+          </div>
+        </div>
+        <div class="page-stage iframe-stage">
+          <iframe id="preview" title="Journal page preview" src="about:blank"></iframe>
+        </div>
+      </section>
+
+      <aside class="chat-pane" aria-label="Comments and edits">
+        <div class="chat-head">
+          <h1>Comments and edits</h1>
+          <p>You can see the full comment thread and every past edit on this page, including approved and rejected ones. Only Teri can approve or reject. Printed prompts only — Teri’s private written answers stay private.</p>
+        </div>
+        <div class="tab-row">
+          <button class="tab on" type="button" id="tab-thread" data-tab="thread">Thread</button>
+          <button class="tab" type="button" id="tab-history" data-tab="history">All history</button>
+        </div>
+        <div class="history" id="history-panel">
+          <h2>Edit history on this page</h2>
+          <div id="history-list"><p class="history-empty">No edits on this page yet.</p></div>
+        </div>
+        <div class="chat-log" id="thread">
+          <p class="thread-empty">No comments yet. Write a note about this page to start the thread.</p>
+        </div>
+        <div class="composer">
+          <form id="composer-form" class="composer-box">
+            <input id="composer-input" type="text" maxlength="2000" placeholder="Write a note about this page…" aria-label="Write a note about this page" style="flex:1;border:0;outline:0;font:15px/1.4 Montserrat,sans-serif;background:transparent;" />
+            <button class="send" type="submit" aria-label="Send">➤</button>
+          </form>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
