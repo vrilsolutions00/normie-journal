@@ -128,6 +128,12 @@ function renderThread() {
 }
 
 function commentHtml(c) {
+  if (c.author_role === "bot") {
+    return `<div class="msg msg-reply">
+    <div class="msg-meta"><span>Journal bot</span><span>${fmtWhen(c.created_at)}</span></div>
+    <div class="bubble">${escapeHtml(c.body)}</div>
+  </div>`;
+  }
   const mine = (c.author_email || "").toLowerCase() === meEmail.toLowerCase();
   const who = c.author_role === "owner" ? "Teri" : prettyName(c.author_email);
   const side = c.author_role === "owner" || mine ? "msg-owner" : "msg-sister";
@@ -143,7 +149,7 @@ function suggestionHtml(s) {
         <button class="btn btn-approve" type="button" data-action="approve" data-id="${s.id}">Approve edit</button>
         <button class="btn btn-reject" type="button" data-action="reject" data-id="${s.id}">Reject</button>
       </div>
-      <p class="approve-hint">Only Teri can approve. Approve commits the change to the public journal as its own git commit, so it can be undone.</p>`
+      <p class="approve-hint">Only Teri can approve. Approve applies the change to the public journal as its own update, and the bot replies here when it is live. Every update can be undone.</p>`
     : `<p class="approve-hint">${statusLine(s)}</p>`;
   return `<div class="thread-event" data-event="${s.id}">
     <div class="msg msg-bot">
@@ -172,8 +178,9 @@ function suggestionHtml(s) {
 
 function statusLine(s) {
   if (s.status === "approved") {
-    const sha = s.github_commit_sha ? ` Commit ${s.github_commit_sha.slice(0, 7)}.` : "";
-    return `Approved ${fmtWhen(s.decided_at)}.${sha}`;
+    if (!s.applied_at) return `Approved ${fmtWhen(s.decided_at)}. Applying it to the journal now.`;
+    const sha = s.github_commit_sha ? ` Update ${s.github_commit_sha.slice(0, 7)}.` : "";
+    return `Approved ${fmtWhen(s.decided_at)} and live ${fmtWhen(s.applied_at)}.${sha}`;
   }
   if (s.status === "rejected") {
     return `Rejected ${fmtWhen(s.decided_at)}${s.reject_reason ? ": " + s.reject_reason : "."}`;
@@ -203,45 +210,26 @@ async function refreshData() {
   ]);
   if (sRes.error) console.warn(sRes.error);
   if (cRes.error) console.warn(cRes.error);
-  suggestions = sRes.data || [];
-  comments = cRes.data || [];
-  render();
+  const sNew = sRes.data || [];
+  const cNew = cRes.data || [];
+  const sig = (xs) => xs.map((x) => x.id + (x.status || "") + (x.applied_at || "")).join("|");
+  const changed = sig(sNew) !== sig(suggestions) || sig(cNew) !== sig(comments);
+  const botBefore = comments.filter((c) => c.author_role === "bot").length;
+  const botNow = cNew.filter((c) => c.author_role === "bot").length;
+  const appliedBefore = suggestions.filter((x) => x.applied_at).length;
+  const appliedNow = sNew.filter((x) => x.applied_at).length;
+  const firstLoad = comments.length === 0 && suggestions.length === 0;
+  suggestions = sNew;
+  comments = cNew;
+  if (changed || firstLoad) render();
+  if (!firstLoad && page && (botNow > botBefore || appliedNow > appliedBefore)) {
+    // The bot just replied: reload the preview so the change is visible (Pages takes up to a minute).
+    setTimeout(() => { $("preview").src = previewSrc(page) + "?t=" + Date.now(); }, 3000);
+  }
 }
 
-function botProposal(note) {
-  const fields = page.fields || [];
-  const field = fields[0];
-  if (!field) return null;
-  const lower = note.toLowerCase();
-  // Only auto-propose when the note looks like an edit request about this page's known prompt.
-  const hints = ["change", "instead", "opening", "formal", "wording", "means", "could it", "can we", "replace", "edit"];
-  if (!hints.some((h) => lower.includes(h))) return null;
-  let after = field.before_text;
-  // Light, reversible suggestion: if they quote a replacement, use it; otherwise keep the human note as the requested change and leave after blank-safe.
-  const quoted = note.match(/[“"]([^”"]+)[”"]/g);
-  if (quoted && quoted.length >= 2) {
-    const a = quoted[0].replace(/[“”"]/g, "");
-    const b = quoted[1].replace(/[“”"]/g, "");
-    if (field.before_text.includes(a)) after = field.before_text.replace(a, b);
-  } else if (/instead of|not just|rather than|instead/i.test(note) && /quiet morning|house wakes|late-night/i.test(note)) {
-    after = field.before_text.replace(
-      /Before the gifts and the noise, make a little room to be still\./i,
-      "In the quiet morning before the house wakes up, make a little room to be still."
-    );
-    if (after === field.before_text && /birth of Jesus/i.test(field.before_text)) {
-      after = "A day to celebrate the birth of Jesus. In the quiet morning before the house wakes up, let the joy be simple and the gratitude out loud.";
-    }
-  }
-  if (after === field.before_text) {
-    // Still open a proposed edit so Teri can review; after_text starts as the current line plus a note marker.
-    after = field.before_text;
-  }
-  return {
-    field_label: field.field_label,
-    before_text: field.before_text,
-    after_text: after,
-    region: field.region || { sheet: field.sheet || "l" },
-  };
+function startPolling() {
+  setInterval(() => { if (session && !document.hidden) refreshData(); }, 8000);
 }
 
 async function postNote(body) {
@@ -257,22 +245,6 @@ async function postNote(body) {
   if (error) {
     alert("Could not save the comment: " + error.message);
     return;
-  }
-  const proposal = botProposal(text);
-  if (proposal && proposal.after_text && proposal.after_text !== proposal.before_text) {
-    const ins = await supabase.from("journal_suggestions").insert({
-      created_by: session.user.id,
-      author_email: meEmail,
-      page_id: page.page_id,
-      page_label: page.title,
-      field_label: proposal.field_label,
-      before_text: proposal.before_text,
-      after_text: proposal.after_text,
-      note: text,
-      region: proposal.region,
-      status: "pending",
-    });
-    if (ins.error) console.warn(ins.error);
   }
   await refreshData();
 }
@@ -348,6 +320,8 @@ async function onSignedIn(s) {
   await loadCatalog();
   setPage(catalog.default_page_id || "78");
   await refreshData();
+  if (!window.__polling) { window.__polling = true; startPolling(); }
+  $("composer-input").placeholder = isOwner() ? "Tell me what to change on this page…" : "Suggest a change for Teri to approve…";
 }
 
 async function init() {

@@ -835,3 +835,7 @@ body {
   .invite-row { display: none; } /* Teri uses desktop to invite; keep mobile focused on thread */
   .history { max-height: 22%; }
 }
+
+/* Journal bot replies in the thread */
+.msg-reply { align-self: flex-start; align-items: flex-start; max-width: 92%; display: flex; flex-direction: column; gap: 6px; }
+.msg-reply .bubble { background: var(--peach-soft); border: 1px solid #F0E0D6; border-bottom-left-radius: 6px; }
